@@ -1,0 +1,160 @@
+
+<html>
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #9b9ea3;
+            font-family: Arial;
+        }
+
+        .calculator {
+            background: #1e222b;
+            padding: 20px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .calculator-screen {
+            width: 100%;
+            height: 70px;
+            background: #495268;
+            color: white;
+            border: 1px solid #495268;
+            border-radius: 8px;
+            text-align: right;
+            font-size: 2rem;
+            padding: 0 10px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .calculator-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calculator-keys input {
+            height: 60px;
+            border: 1px solid #495268;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: #4b6ab8;
+            color: white;
+            transition: 0.5s;
+        }
+
+        .calculator-keys input:hover {
+            background: #67539c !important;
+        }
+
+        .operator {
+            background: #5e81ac !important;
+        }
+
+        .operator:hover {
+            background: #81a1c1 !important;
+        }
+
+        .all-clear {
+            background: #9f4646 !important;
+        }
+
+        .all-clear:hover {
+            background: #d08770 !important;
+        }
+
+        .equal-sign {
+            grid-column: span 4;
+            background: #81b581 !important;
+        }
+
+        .equal-sign:hover {
+            background: #b48ead !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <input type="text" id="screen" class="calculator-screen" readonly>
+
+    <div class="calculator-keys">
+
+        <input type="button" value="+" class="operator" onclick="dis('+')">
+        <input type="button" value="-" class="operator" onclick="dis('-')">
+        <input type="button" value="*" class="operator" onclick="dis('*')">
+        <input type="button" value="/" class="operator" onclick="dis('/')">
+
+        <input type="button" value="9" onclick="dis('9')">
+        <input type="button" value="8" onclick="dis('8')">
+        <input type="button" value="7" onclick="dis('7')">
+        <input type="button" value="6" onclick="dis('6')">
+
+        <input type="button" value="5" onclick="dis('5')">
+        <input type="button" value="4" onclick="dis('4')">
+        <input type="button" value="3" onclick="dis('3')">
+        <input type="button" value="2" onclick="dis('2')">
+
+        <input type="button" value="1" onclick="dis('1')">
+        <input type="button" value="0" onclick="dis('0')">
+        <input type="button" value="." onclick="dis('.')">
+        <input type="button" value="AC" class="all-clear" onclick="clr()">
+
+        <input type="button" value="=" class="equal-sign" onclick="solve()">
+
+    </div>
+
+</div>
+
+<script>
+
+function dis(val) {
+    document.getElementById("screen").value += val;
+}
+
+function clr() {
+    document.getElementById("screen").value = "";
+}
+
+function solve() {
+    let expression = document.getElementById("screen").value;
+
+    try {
+        let result = eval(expression);
+        document.getElementById("screen").value = result;
+    }
+    catch {
+        document.getElementById("screen").value = "Error";
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if ("0123456789+-*/.".includes(event.key)) {
+        dis(event.key);
+    }
+
+    if (event.key === "Enter") {
+        solve();
+    }
+
+    if (event.key === "Escape") {
+        clr();
+    }
+});
+
+</script>
+
+</body>
+</html>
